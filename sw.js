@@ -3,13 +3,26 @@
 // opens with no network (including after a full close), and keep the old version
 // until the user taps "Update" (no surprise reloads mid-workout).
 
-const VERSION = "10.0.0-aaf7c0f851";
+const VERSION = "10.3.0-7d071e095e";
 const CACHE = `orange-${VERSION}`;
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./assets/chunk-JGRQ5JAR.js","./assets/app-QM3IBLAJ.js","./assets/chunk-6GAOBSTV.js","./assets/chunk-EQKENKM3.js","./assets/chunk-UQMLA2MZ.js","./assets/chunk-AEM4MZ47.js","./assets/chunk-Y3JEDNMN.js","./assets/chunk-XE5ZAK2F.js","./assets/chunk-WM4APR7L.js","./assets/chunk-6Z4HDBDY.js","./assets/chunk-GEGHBE2B.js","./assets/chunk-5GCEMX6C.js","./assets/chunk-CVUVWFTJ.js","./assets/chunk-QPUQ7EGD.js","./assets/chunk-KV5NN3MF.js","./assets/chunk-EHUA57NI.js","./assets/chunk-SHHJYKL2.js","./assets/chunk-2H55PEBZ.js","./assets/chunk-LUHR2NBI.js","./assets/chunk-UGNDC5QT.js","./assets/chunk-TZNW3NHU.js","./assets/chunk-UYSGVHC6.js","./assets/chunk-JPNRCCRL.js","./assets/chunk-MFYUHNWD.js","./assets/chunk-T5L4ZSJH.js","./assets/chunk-EJTTMDQ3.js","./assets/chunk-T3LZ3HX2.js","./assets/app-f28f7f95b3.css","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./icons/apple-touch-icon.png","./fonts/orange-pixel.woff"];
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./assets/chunk-EZKSZIA6.js","./assets/app-OAL3CDWH.js","./assets/chunk-XIZQ4ZGO.js","./assets/chunk-EQKENKM3.js","./assets/chunk-UQMLA2MZ.js","./assets/chunk-CBCWOK7P.js","./assets/chunk-Y3JEDNMN.js","./assets/chunk-XE5ZAK2F.js","./assets/chunk-WM4APR7L.js","./assets/chunk-6Z4HDBDY.js","./assets/chunk-52MTTCOL.js","./assets/chunk-5GCEMX6C.js","./assets/chunk-CVUVWFTJ.js","./assets/chunk-QPUQ7EGD.js","./assets/chunk-KV5NN3MF.js","./assets/chunk-EHUA57NI.js","./assets/chunk-QIVFWUOT.js","./assets/chunk-ZHVLKNLD.js","./assets/chunk-LUHR2NBI.js","./assets/chunk-UGNDC5QT.js","./assets/chunk-TZNW3NHU.js","./assets/chunk-UYSGVHC6.js","./assets/chunk-JPNRCCRL.js","./assets/chunk-CVMVJRLD.js","./assets/chunk-T5L4ZSJH.js","./assets/chunk-EJTTMDQ3.js","./assets/chunk-T3LZ3HX2.js","./assets/app-82e9bdba9f.css","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./icons/apple-touch-icon.png","./icons/icon.svg","./fonts/orange-pixel.woff"];
 
+// A response that arrived through a redirect can't be used to answer a page load (Chrome fails the
+// navigation). Cloudflare Pages answers /index.html with a 308 to / ("clean URLs"), so every precached
+// response is stored as a plain copy with the redirect history dropped.
+const plain = async (res) => (res.redirected ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers }) : res);
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(PRECACHE.map((p) => new Request(p, { cache: "reload" }))))
+    (async () => {
+      const cache = await caches.open(CACHE);
+      await Promise.all(
+        PRECACHE.map(async (p) => {
+          const res = await fetch(new Request(p, { cache: "reload" }));
+          if (!res.ok) throw new Error(`precache ${p}: ${res.status}`); // all or nothing, as addAll was
+          await cache.put(p, await plain(res));
+        })
+      );
+    })()
   );
   // No skipWaiting here: the page asks for it when the user taps Update.
 });
@@ -53,19 +66,20 @@ self.addEventListener("fetch", (event) => {
   }
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; // GitHub API etc. go straight to the network
+  if (url.origin !== self.location.origin) return; // Google's and GitHub's APIs go straight to the network
 
   if (req.mode === "navigate") {
     // Only the app's own address gets the cached app shell; other pages under this
     // scope (e.g. the retired /v5/ forwarder) load normally, falling back offline.
     const scopePath = new URL(self.registration.scope).pathname;
     if (url.pathname !== scopePath && url.pathname !== `${scopePath}index.html`) {
-      event.respondWith(fetch(req).catch(() => caches.match("./index.html", { ignoreSearch: true })));
+      event.respondWith(fetch(req).catch(async () => (await caches.match("./", { ignoreSearch: true })) || caches.match("./index.html", { ignoreSearch: true })));
       return;
     }
-    // App shell: always the cached index.html, so launching offline works.
+    // App shell: always the cached page, so launching offline works. "./" first: it is the address every
+    // host serves directly (index.html is a redirect on Cloudflare Pages).
     event.respondWith(
-      caches.match("./index.html", { ignoreSearch: true }).then((hit) => hit || fetch(req))
+      (async () => (await caches.match("./", { ignoreSearch: true })) || (await caches.match("./index.html", { ignoreSearch: true })) || fetch(req))()
     );
     return;
   }

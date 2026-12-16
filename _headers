@@ -1,0 +1,92 @@
+/
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Cache-Control: no-cache
+
+/assets/chunk-EZKSZIA6.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/app-OAL3CDWH.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-XIZQ4ZGO.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-EQKENKM3.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-UQMLA2MZ.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-CBCWOK7P.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-Y3JEDNMN.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-XE5ZAK2F.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-WM4APR7L.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-6Z4HDBDY.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-52MTTCOL.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-5GCEMX6C.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-CVUVWFTJ.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-QPUQ7EGD.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-KV5NN3MF.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-EHUA57NI.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-QIVFWUOT.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-ZHVLKNLD.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-LUHR2NBI.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-UGNDC5QT.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-TZNW3NHU.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-UYSGVHC6.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-JPNRCCRL.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-CVMVJRLD.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-T5L4ZSJH.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-EJTTMDQ3.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/chunk-T3LZ3HX2.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/app-82e9bdba9f.css
+  Cache-Control: public, max-age=31536000, immutable
