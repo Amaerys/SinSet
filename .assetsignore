@@ -1,0 +1,6 @@
+# Files in this repo that are not part of the website (Cloudflare skips them)
+.git
+.github
+wrangler.jsonc
+README.md
+.nojekyll
