@@ -3,9 +3,9 @@
 // opens with no network (including after a full close), and keep the old version
 // until the user taps "Update" (no surprise reloads mid-workout).
 
-const VERSION = "10.4.0-f900c2c31a";
+const VERSION = "10.5.0-57a09b1c0e";
 const CACHE = `orange-${VERSION}`;
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./assets/app-yk2qe42b.js","./assets/chunk-3fk7ftdc.js","./assets/chunk-8xck8jmp.js","./assets/chunk-92zxc4sq.js","./assets/chunk-d8xc6bw1.js","./assets/chunk-ksdb1vrj.js","./assets/chunk-mgnhpbjx.js","./assets/chunk-qg4hg8jp.js","./assets/chunk-v3j09eae.js","./assets/chunk-zqgxs4cq.js","./assets/app-d21bb5aa65.css","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./icons/apple-touch-icon.png","./icons/icon.svg","./fonts/orange-pixel.woff"];
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./assets/chunk-EZKSZIA6.js","./assets/app-JMEBYPTM.js","./assets/chunk-XIZQ4ZGO.js","./assets/chunk-EQKENKM3.js","./assets/chunk-UQMLA2MZ.js","./assets/chunk-4K2YTPDB.js","./assets/chunk-Y3JEDNMN.js","./assets/chunk-XE5ZAK2F.js","./assets/chunk-EQWI6WP2.js","./assets/chunk-A4SPAOPH.js","./assets/chunk-32RJ4VDA.js","./assets/chunk-7VAIXLYC.js","./assets/chunk-CVUVWFTJ.js","./assets/chunk-SVEX75TJ.js","./assets/chunk-KV5NN3MF.js","./assets/chunk-EHUA57NI.js","./assets/chunk-U3LM2SX4.js","./assets/chunk-26M56RZP.js","./assets/chunk-LUHR2NBI.js","./assets/chunk-UGNDC5QT.js","./assets/chunk-TZNW3NHU.js","./assets/chunk-22TCLMQ5.js","./assets/chunk-UYSGVHC6.js","./assets/chunk-JPNRCCRL.js","./assets/chunk-CVMVJRLD.js","./assets/chunk-NHJDASVA.js","./assets/chunk-EJTTMDQ3.js","./assets/chunk-T3LZ3HX2.js","./assets/app-b5e61d6cab.css","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./icons/apple-touch-icon.png","./icons/icon.svg","./fonts/orange-pixel.woff"];
 
 // A response that arrived through a redirect can't be used to answer a page load (Chrome fails the
 // navigation). Cloudflare Pages answers /index.html with a 308 to / ("clean URLs"), so every precached
