@@ -1,5 +1,5 @@
 {
-  // SinSet on Cloudflare Workers (static assets). Workers Builds deploys this repo on every push to main.
+  // SinSet on Cloudflare Workers (static assets). Workers Builds deploys this repo (Amaerys/SinSet) on every push to main.
   "name": "sinset",
   "compatibility_date": "2026-12-15",
   "assets": { "directory": "./" },
