@@ -3,9 +3,9 @@
 // opens with no network (including after a full close), and keep the old version
 // until the user taps "Update" (no surprise reloads mid-workout).
 
-const VERSION = "10.3.0-7d071e095e";
+const VERSION = "10.4.0-f900c2c31a";
 const CACHE = `orange-${VERSION}`;
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./assets/chunk-EZKSZIA6.js","./assets/app-OAL3CDWH.js","./assets/chunk-XIZQ4ZGO.js","./assets/chunk-EQKENKM3.js","./assets/chunk-UQMLA2MZ.js","./assets/chunk-CBCWOK7P.js","./assets/chunk-Y3JEDNMN.js","./assets/chunk-XE5ZAK2F.js","./assets/chunk-WM4APR7L.js","./assets/chunk-6Z4HDBDY.js","./assets/chunk-52MTTCOL.js","./assets/chunk-5GCEMX6C.js","./assets/chunk-CVUVWFTJ.js","./assets/chunk-QPUQ7EGD.js","./assets/chunk-KV5NN3MF.js","./assets/chunk-EHUA57NI.js","./assets/chunk-QIVFWUOT.js","./assets/chunk-ZHVLKNLD.js","./assets/chunk-LUHR2NBI.js","./assets/chunk-UGNDC5QT.js","./assets/chunk-TZNW3NHU.js","./assets/chunk-UYSGVHC6.js","./assets/chunk-JPNRCCRL.js","./assets/chunk-CVMVJRLD.js","./assets/chunk-T5L4ZSJH.js","./assets/chunk-EJTTMDQ3.js","./assets/chunk-T3LZ3HX2.js","./assets/app-82e9bdba9f.css","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./icons/apple-touch-icon.png","./icons/icon.svg","./fonts/orange-pixel.woff"];
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./assets/app-yk2qe42b.js","./assets/chunk-3fk7ftdc.js","./assets/chunk-8xck8jmp.js","./assets/chunk-92zxc4sq.js","./assets/chunk-d8xc6bw1.js","./assets/chunk-ksdb1vrj.js","./assets/chunk-mgnhpbjx.js","./assets/chunk-qg4hg8jp.js","./assets/chunk-v3j09eae.js","./assets/chunk-zqgxs4cq.js","./assets/app-d21bb5aa65.css","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./icons/apple-touch-icon.png","./icons/icon.svg","./fonts/orange-pixel.woff"];
 
 // A response that arrived through a redirect can't be used to answer a page load (Chrome fails the
 // navigation). Cloudflare Pages answers /index.html with a 308 to / ("clean URLs"), so every precached
