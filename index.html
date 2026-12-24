@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="sinset-release" content="ffbc666efa" />
+  <meta name="sinset-release" content="2854e2d6cb" />
   <script>/* quiet.js: Google's answer lands here in a hidden frame; hand it over and stop */if(parent!==window&&/[#&](access_token|error)=/.test(location.hash)){parent.postMessage({quiet:location.hash.slice(1)},location.origin);window.stop()}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#07080d" />
@@ -22,10 +22,20 @@
   <link rel="alternate icon" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/app-0bf74f5370.css" />
-  <script type="module" src="assets/app-EBJZT6MR.js"></script>
+  <script>
+    // A first visit in the seconds after a release can get the old page beside the new files, and the old page's script is gone by
+    // then (seen on 24/12/2026). An installed SinSet never does: it keeps a whole release. Say so and open again, not a blank screen.
+    function sinsetAgain() {
+      var n = 9, say = function (t) { document.getElementById("root").innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:16px/1.5 system-ui,sans-serif;color:#d4d4d8;background:#07080d">' + t + "</div>"; };
+      try { n = Number(sessionStorage.getItem("orange_again")) || 0; sessionStorage.setItem("orange_again", n + 1); } catch (e) {}
+      if (n < 6) { say("A new SinSet is arriving. It opens by itself in a moment."); setTimeout(function () { location.reload(); }, 1500 + 1500 * n); }
+      else say('<span>SinSet could not be loaded completely.<br><button onclick="location.reload()" style="margin-top:16px;min-height:48px;padding:0 24px;font:inherit;font-weight:700;color:#000;background:#ffcc00;border:0">Open again</button></span>');
+    }
+  </script>
+  <script type="module" src="assets/app-DDE3JVYT.js" onerror="sinsetAgain()"></script>
 </head>
 <body>
-  <!-- build 10.14.0 -->
+  <!-- build 10.15.0 -->
   <div id="root"></div>
   <noscript>SinSet needs JavaScript.</noscript>
 </body>
